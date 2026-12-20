@@ -1,6 +1,6 @@
 <div align="center">
 
-  [<img src="icon.svg" width="128" height="128" alt="Pocketly logo">][web-link]
+  [<img src="icon.svg?v=gold" width="128" height="128" alt="Pocketly logo">][web-link]
 
   <h3>Pocketly for Android</h3>
 
