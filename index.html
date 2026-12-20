@@ -322,7 +322,34 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-.tool-nav-controls { display: flex; gap: 6px; }
+.tool-nav-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.tool-nav-head { flex-wrap: wrap; }
+.tool-nav-views { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-view-button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(212, 175, 55, .32);
+  border-radius: 10px;
+  padding: 0 12px;
+  color: #e9d68c;
+  background: rgba(4, 10, 7, .55);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  cursor: pointer;
+  transition: .18s ease;
+}
+.tool-view-button:hover,
+.tool-view-button[aria-pressed="true"] {
+  color: #171204;
+  border-color: #f4d675;
+  background: linear-gradient(135deg, #f4d675, #d4af37);
+  box-shadow: 0 8px 22px rgba(212, 175, 55, .2);
+}
+#documentationPanel[hidden],
+.reflection-box[hidden] { display: none !important; }
 .tool-nav-arrow {
   display: grid;
   width: 32px;
@@ -761,8 +788,13 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   :root[data-theme="light"] .reflection-input,
   :root[data-theme="light"] input,
   :root[data-theme="light"] select,
-  :root[data-theme="light"] textarea { color: #253129; border-color: rgba(54, 80, 61, .26); background-color: #fff; }
+  :root[data-theme="light"] textarea { color: #253129 !important; border-color: rgba(54, 80, 61, .26); background-color: #fff !important; }
+  :root[data-theme="light"] .input-control:focus,
+  :root[data-theme="light"] .unit-select:focus { color: #253129 !important; background-color: #fff !important; }
   :root[data-theme="light"] .input-control::placeholder { color: #7b897f; }
+  :root[data-theme="light"] .tool-view-button { color: #5b4a12; border-color: rgba(54, 80, 61, .25); background: rgba(255, 255, 255, .88); }
+  :root[data-theme="light"] .tool-view-button:hover,
+  :root[data-theme="light"] .tool-view-button[aria-pressed="true"] { color: #171204; border-color: #d4af37; background: linear-gradient(135deg, #f4d675, #d4af37); }
   :root[data-theme="light"] .action-secondary,
   :root[data-theme="light"] .preset-chip,
   :root[data-theme="light"] .quick-use,
@@ -771,7 +803,11 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   :root[data-theme="light"] .action-secondary:hover,
   :root[data-theme="light"] .preset-chip:hover,
   :root[data-theme="light"] .quick-use:hover,
-  :root[data-theme="light"] .theme-toggle:hover { color: #1d3828; background: #e8f0ea; }
+  :root[data-theme="light"] .theme-toggle:hover,
+  :root[data-theme="light"] .trap-card:hover,
+  :root[data-theme="light"] .icon-button:hover,
+  :root[data-theme="light"] .toast-close:hover,
+  :root[data-theme="light"] .file-input::file-selector-button { color: #1d3828 !important; border-color: rgba(54, 80, 61, .35) !important; background: #e8f0ea !important; box-shadow: none !important; }
   :root[data-theme="light"] .tool-tab:not([aria-selected="true"]),
   :root[data-theme="light"] .chat-bubble { color: #43564a; }
   :root[data-theme="light"] .bar-track,
@@ -794,6 +830,28 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   :root[data-theme="light"] .theme-toggle-thumb { background: #68786d; }
   :root[data-theme="light"] .theme-toggle[aria-checked="true"] .theme-toggle-thumb { background: #08734f; }
   :root[data-theme="light"] .toast-inner { color: #253129; background: rgba(255, 255, 255, .98); }
+  :root[data-theme="light"] .text-zinc-100,
+  :root[data-theme="light"] .text-zinc-200 { color: #253129 !important; }
+  :root[data-theme="light"] .text-emerald-100\/70 { color: #35443a !important; }
+  :root[data-theme="light"] .text-amber-100\/85,
+  :root[data-theme="light"] .text-amber-100\/75,
+  :root[data-theme="light"] .text-amber-200,
+  :root[data-theme="light"] .text-amber-300 { color: #7a5200 !important; }
+  :root[data-theme="light"] .text-rose-200,
+  :root[data-theme="light"] .text-rose-300 { color: #a32035 !important; }
+  :root[data-theme="light"] .tool-tab:not([aria-selected="true"]) { color: #35443a !important; }
+  :root[data-theme="light"] .tool-tab:not([aria-selected="true"]):hover { color: #171204 !important; border-color: #d4af37 !important; background: rgba(212, 175, 55, .16) !important; box-shadow: none !important; }
+  :root[data-theme="light"] .tool-nav-arrow { color: #5b4a12; border-color: rgba(54, 80, 61, .25); background: rgba(255, 255, 255, .88); }
+  :root[data-theme="light"] .tool-nav-arrow:hover { color: #171204 !important; border-color: #d4af37 !important; background: rgba(212, 175, 55, .2) !important; box-shadow: none !important; }
+  :root[data-theme="light"] .suite-well { border-color: rgba(54, 80, 61, .2) !important; background: rgba(255, 255, 255, .72) !important; color: #253129; }
+  :root[data-theme="light"] .suite-well .suite-value { color: #253129; }
+  :root[data-theme="light"] .suite-verdict.amber { color: #7a5200; border-color: rgba(180, 120, 0, .38); background: rgba(245, 158, 11, .14); }
+  :root[data-theme="light"] .suite-verdict.crimson { color: #9f1d2f; border-color: rgba(190, 40, 60, .32); background: rgba(239, 68, 68, .09); }
+  :root[data-theme="light"] .cart-remove { color: #a32035; border-color: rgba(190, 40, 60, .28); background: rgba(239, 68, 68, .07); }
+  :root[data-theme="light"] .toast-close { color: #35443a; }
+  :root[data-theme="light"] .loading-screen { background: #f3f7f4; }
+  :root[data-theme="light"] .loading-screen::before { background: radial-gradient(ellipse at 50% 42%, rgba(212, 175, 55, .16), transparent 43%), linear-gradient(rgba(40, 75, 52, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(40, 75, 52, .05) 1px, transparent 1px); }
+  :root[data-theme="light"] .loading-card { border-color: rgba(54, 80, 61, .2); background: linear-gradient(150deg, #fff, #f1f5f1); box-shadow: 0 24px 70px rgba(35, 56, 41, .14); }
   :root[data-theme="light"] h1,
   :root[data-theme="light"] h2,
   :root[data-theme="light"] h3,
@@ -1380,6 +1438,8 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
       const textarea = reflection.querySelector("[data-reflection]");
       const headingId = `reflection-heading-${tool.key}`;
       const reflectionId = `reflection-${tool.key}`;
+      reflection.id = `reflection-box-${tool.key}`;
+      reflection.hidden = true;
       reflection.setAttribute("aria-labelledby", headingId);
       reflection.querySelector(".eyebrow").id = headingId;
       question.textContent = tool.question;
@@ -1560,6 +1620,23 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     }
   }
 
+  let reflectionVisible = false;
+
+  function applyReflectionVisibility() {
+    const toggle = byId("reflectionToggle");
+    let activeBox = null;
+    document.querySelectorAll(".tab-panel").forEach((panel) => {
+      const box = panel.querySelector(".reflection-box");
+      if (!box) return;
+      const show = reflectionVisible && !panel.hidden;
+      box.hidden = !show;
+      if (show) activeBox = box;
+    });
+    if (!toggle) return;
+    toggle.setAttribute("aria-pressed", String(reflectionVisible));
+    if (activeBox) toggle.setAttribute("aria-controls", activeBox.id);
+  }
+
   function activateTab(name, focus = false) {
     document.querySelectorAll("[data-tab]").forEach((tab) => {
       const active = tab.dataset.tab === name;
@@ -1573,6 +1650,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     document.querySelectorAll("[data-panel]").forEach((panel) => {
       panel.hidden = panel.dataset.panel !== name;
     });
+    applyReflectionVisibility();
   }
 
   const presets = {
@@ -1706,6 +1784,19 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     byId("themeToggle").addEventListener("click", () => {
       setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     });
+    byId("reflectionToggle").addEventListener("click", () => {
+      reflectionVisible = !reflectionVisible;
+      applyReflectionVisibility();
+      if (reflectionVisible) {
+        document.querySelector(".tab-panel:not([hidden]) .reflection-box")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+    byId("documentationToggle").addEventListener("click", () => {
+      const panel = byId("documentationPanel");
+      panel.hidden = !panel.hidden;
+      byId("documentationToggle").setAttribute("aria-pressed", String(!panel.hidden));
+      if (!panel.hidden) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     document.addEventListener("input", recalculateAll);
     document.addEventListener("change", recalculateAll);
     document.addEventListener("input", recordProgressInteraction);
@@ -1826,6 +1917,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
 
   function initialize() {
     createReflectionBoxes();
+    applyReflectionVisibility();
     savedProgress = readSavedProgress();
     toolDefinitions.forEach((tool) => {
       const saved = savedProgress.tools[tool.key];
@@ -1891,37 +1983,15 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
       </div>
       <div class="app-header-meta"><span class="app-meta-dot" aria-hidden="true"></span>      <span>13 practical deal tools</span><span class="app-meta-divider" aria-hidden="true"></span><span>Built for real-life shopping decisions</span></div>
     </header>
-    <section class="learning-panel glass-panel mb-6 rounded-[22px] p-5 sm:p-7" aria-labelledby="buying-guidance">
-      <div class="grid gap-5 lg:grid-cols-[1.15fr_.85fr] lg:items-start">
-        <div>
-          <p class="eyebrow mb-2">Compare before you buy</p>
-          <h2 id="buying-guidance" class="display-font text-xl font-extrabold leading-tight text-emerald-50 sm:text-2xl">Make confident buying decisions with clear cost and budget comparisons.</h2>
-          <ul class="learning-goals mt-4 grid gap-2 text-sm leading-6 text-zinc-300 sm:grid-cols-3">
-            <li>Compare the full cost, not just the sticker price.</li>
-            <li>Spot offer tricks, extra charges and pressure tactics.</li>
-            <li>Choose what fits your needs and budget.</li>
-          </ul>
-        </div>
-        <details class="how-to-panel rounded-2xl border border-emerald-100/10 bg-black/20 p-4">
-          <summary class="cursor-pointer font-bold text-emerald-100">Getting started</summary>
-          <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-zinc-300">
-            <li>Choose a tool that fits the shopping question you have.</li>
-            <li>Enter the prices, quantities or terms you want to compare.</li>
-            <li>Read the results, then check what details could change them.</li>
-            <li>Add a note and review your Pocketly report.</li>
-          </ol>
-        </details>
-      </div>
-      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-emerald-100/10 pt-4">
-        <p class="disclaimer-note max-w-3xl text-xs leading-5 text-amber-100/85" role="note">Prices and offers are entered by you. This tool does not check live listings or merchant terms. Results are estimates for comparison, not financial advice.</p>
-        <a class="action-button action-secondary" href="#report">My Pocketly report</a>
-      </div>
-    </section>
     <nav aria-label="Financial tools" class="tool-nav mb-7">
       <div class="tool-nav-head">
         <p class="eyebrow tool-nav-title">Your toolkit</p>
         <div class="tool-nav-controls">
           <span class="tool-nav-count">13 tools</span>
+          <div class="tool-nav-views" role="group" aria-label="More views">
+            <button type="button" id="reflectionToggle" class="tool-view-button" aria-pressed="false">Reflection</button>
+            <button type="button" id="documentationToggle" class="tool-view-button" aria-pressed="false" aria-controls="documentationPanel">Documentation</button>
+          </div>
           <button type="button" class="tool-nav-arrow" data-tool-scroll="left" aria-label="Scroll tools left"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="m12.5 5-5 5 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button type="button" class="tool-nav-arrow" data-tool-scroll="right" aria-label="Scroll tools right"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="m7.5 5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
@@ -2065,20 +2135,32 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
         </section>
       </template>
     </main>
-    <section id="report" class="report-panel glass-panel mb-6 rounded-[22px] p-5 sm:p-7" aria-labelledby="report-title">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <div id="documentationPanel" hidden>
+    <section class="learning-panel glass-panel mb-6 rounded-[22px] p-5 sm:p-7" aria-labelledby="buying-guidance">
+      <div class="grid gap-5 lg:grid-cols-[1.15fr_.85fr] lg:items-start">
         <div>
-          <p class="eyebrow mb-2">Your spending record</p>
-          <h2 id="report-title" class="display-font text-2xl font-extrabold text-emerald-50">My Pocketly report</h2>
-          <p class="muted mt-2 max-w-2xl text-sm leading-6">This report collects saved comparisons and notes. When browser storage is available, it stays on this device unless you print or save it.</p>
+          <p class="eyebrow mb-2">Compare before you buy</p>
+          <h2 id="buying-guidance" class="display-font text-xl font-extrabold leading-tight text-emerald-50 sm:text-2xl">Make confident buying decisions with clear cost and budget comparisons.</h2>
+          <ul class="learning-goals mt-4 grid gap-2 text-sm leading-6 text-zinc-300 sm:grid-cols-3">
+            <li>Compare the full cost, not just the sticker price.</li>
+            <li>Spot offer tricks, extra charges and pressure tactics.</li>
+            <li>Choose what fits your needs and budget.</li>
+          </ul>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="printReportButton" class="action-button action-primary" type="button">Print / Save as PDF</button>
-          <button id="clearDataButton" class="action-button action-secondary" type="button">Clear my data</button>
-        </div>
+        <details class="how-to-panel rounded-2xl border border-emerald-100/10 bg-black/20 p-4">
+          <summary class="cursor-pointer font-bold text-emerald-100">Getting started</summary>
+          <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-zinc-300">
+            <li>Choose a tool that fits the shopping question you have.</li>
+            <li>Enter the prices, quantities or terms you want to compare.</li>
+            <li>Read the results, then check what details could change them.</li>
+            <li>Add a note and review your Pocketly report.</li>
+          </ol>
+        </details>
       </div>
-      <p id="reportEmpty" class="mt-5 rounded-xl border border-emerald-100/10 bg-black/20 p-4 text-sm leading-6 text-zinc-400">Use a tool or add a note to start your report. Browser storage, when available, keeps saved progress only on this device.</p>
-      <div id="reportEntries" class="mt-5 space-y-4" aria-live="polite"></div>
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-emerald-100/10 pt-4">
+        <p class="disclaimer-note max-w-3xl text-xs leading-5 text-amber-100/85" role="note">Prices and offers are entered by you. This tool does not check live listings or merchant terms. Results are estimates for comparison, not financial advice.</p>
+        <a class="action-button action-secondary" href="#report">My Pocketly report</a>
+      </div>
     </section>
     <section class="reference-panel mb-6 grid gap-4 lg:grid-cols-2" aria-label="Consumer resources and references">
       <details class="glass-panel rounded-[20px] p-5">
@@ -2124,6 +2206,22 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
           <div><dt>Unit price</dt><dd>The cost for one standard amount, such as one gram, litre or item.</dd></div>
         </dl>
       </details>
+    </section>
+    </div>
+    <section id="report" class="report-panel glass-panel mb-6 rounded-[22px] p-5 sm:p-7" aria-labelledby="report-title">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p class="eyebrow mb-2">Your spending record</p>
+          <h2 id="report-title" class="display-font text-2xl font-extrabold text-emerald-50">My Pocketly report</h2>
+          <p class="muted mt-2 max-w-2xl text-sm leading-6">This report collects saved comparisons and notes. When browser storage is available, it stays on this device unless you print or save it.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="printReportButton" class="action-button action-primary" type="button">Print / Save as PDF</button>
+          <button id="clearDataButton" class="action-button action-secondary" type="button">Clear my data</button>
+        </div>
+      </div>
+      <p id="reportEmpty" class="mt-5 rounded-xl border border-emerald-100/10 bg-black/20 p-4 text-sm leading-6 text-zinc-400">Use a tool or add a note to start your report. Browser storage, when available, keeps saved progress only on this device.</p>
+      <div id="reportEntries" class="mt-5 space-y-4" aria-live="polite"></div>
     </section>
     <footer class="footer-line mt-5 flex flex-col items-center justify-between gap-2 py-5 text-center text-[.64rem] sm:flex-row sm:text-left"><span>Shopping, budgeting &amp; value tools</span><span class="text-zinc-600">Think clearly. Spend intentionally.</span></footer>
   </div>
