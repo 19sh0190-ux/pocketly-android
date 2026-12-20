@@ -761,7 +761,7 @@
   }
 
   function makeManifestUrl() {
-    const iconSvg = "<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 192 192'><rect width='192' height='192' rx='38' fill='#090806'/><path d='M28 34h17l19 91a12 12 0 0 0 12 10h65a12 12 0 0 0 12-9l16-62H58' fill='none' stroke='#d4af37' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/><circle cx='83' cy='158' r='10' fill='#d4af37'/><circle cx='142' cy='158' r='10' fill='#d4af37'/></svg>";
+    const iconSvg = "<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 192 192'><defs><linearGradient id='g' x1='20' y1='12' x2='172' y2='180' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#fdf2bd'/><stop offset='.45' stop-color='#f4d675'/><stop offset='.8' stop-color='#d4af37'/><stop offset='1' stop-color='#b58a1f'/></linearGradient></defs><rect width='192' height='192' rx='42' fill='url(#g)'/><rect x='5' y='5' width='182' height='182' rx='37' fill='none' stroke='#fff7d6' stroke-opacity='.55' stroke-width='3'/><path d='M28 34h17l19 91a12 12 0 0 0 12 10h65a12 12 0 0 0 12-9l16-62H58' fill='none' stroke='#171204' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/><circle cx='83' cy='158' r='10' fill='#171204'/><circle cx='142' cy='158' r='10' fill='#171204'/><path d='m75 83 21 21 38-41' fill='none' stroke='#171204' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/></svg>";
     const icon = `data:image/svg+xml,${encodeURIComponent(iconSvg)}`;
     const appUrl = new URL(window.location.href);
     appUrl.search = "";

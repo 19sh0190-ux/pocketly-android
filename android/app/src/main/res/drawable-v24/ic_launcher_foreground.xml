@@ -12,21 +12,21 @@
         android:translateY="10">
         <path
             android:pathData="M28,34h17l19,91a12,12 0,0 0,12 10h65a12,12 0,0 0,12 -9l16 -62H58"
-            android:strokeColor="#10B981"
+            android:strokeColor="#171204"
             android:strokeWidth="11"
             android:strokeLineCap="round"
             android:strokeLineJoin="round" />
         <path
             android:pathData="M75,83l21,21 38,-41"
-            android:strokeColor="#A7F3D0"
+            android:strokeColor="#171204"
             android:strokeWidth="9"
             android:strokeLineCap="round"
             android:strokeLineJoin="round" />
         <path
-            android:fillColor="#10B981"
+            android:fillColor="#171204"
             android:pathData="M93,158a10,10 0,1 1,-20 0a10,10 0,1 1,20 0" />
         <path
-            android:fillColor="#10B981"
+            android:fillColor="#171204"
             android:pathData="M152,158a10,10 0,1 1,-20 0a10,10 0,1 1,20 0" />
     </group>
 </vector>
