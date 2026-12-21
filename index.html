@@ -1159,8 +1159,11 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   const byId = (id) => document.getElementById(id);
   const themeStorageKey = "smartBuyerTheme";
   function readThemePreference() {
-    try { return window.localStorage.getItem(themeStorageKey) === "light" ? "light" : "dark"; }
-    catch { return "dark"; }
+    try {
+      const stored = window.localStorage.getItem(themeStorageKey);
+      if (stored === "light" || stored === "dark") return stored;
+    } catch {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
   }
   function updateThemeControl(theme) {
     const toggle = byId("themeToggle");
@@ -1173,7 +1176,12 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   function setTheme(theme, persist = true) {
     const selectedTheme = theme === "light" ? "light" : "dark";
     document.documentElement.dataset.theme = selectedTheme;
+    document.documentElement.classList.toggle("light-theme", selectedTheme === "light");
+    document.body?.classList.toggle("light-theme", selectedTheme === "light");
+    document.documentElement.style.colorScheme = selectedTheme;
     updateThemeControl(selectedTheme);
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", selectedTheme === "light" ? "#f3f7f4" : "#050806");
     if (!persist) return;
     try { window.localStorage.setItem(themeStorageKey, selectedTheme); }
     catch { return; }
@@ -1757,6 +1765,17 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   }
 
   function registerServiceWorker() {
+    const nativeShell = window.location.hostname === "localhost" &&
+      Boolean(window.Capacitor && window.Capacitor.isNativePlatform());
+    if (nativeShell && "serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then((registrations) => {
+        registrations.forEach((registration) => registration.unregister());
+      }).catch(() => {});
+      if ("caches" in window) {
+        caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key)))).catch(() => {});
+      }
+      return;
+    }
     const localDevelopment = window.location.protocol === "http:" &&
       ["localhost", "127.0.0.1"].includes(window.location.hostname);
     if (!("serviceWorker" in navigator) || (window.location.protocol !== "https:" && !localDevelopment)) return;
@@ -1950,6 +1969,16 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     byId("themeToggle").addEventListener("click", () => {
       setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     });
+    if (window.matchMedia) {
+      const systemThemeQuery = window.matchMedia("(prefers-color-scheme: light)");
+      const followSystemTheme = (event) => {
+        let stored = null;
+        try { stored = window.localStorage.getItem(themeStorageKey); } catch {}
+        if (stored !== "light" && stored !== "dark") setTheme(event.matches ? "light" : "dark", false);
+      };
+      if (systemThemeQuery.addEventListener) systemThemeQuery.addEventListener("change", followSystemTheme);
+      else if (systemThemeQuery.addListener) systemThemeQuery.addListener(followSystemTheme);
+    }
     byId("reflectionToggle").addEventListener("click", () => {
       reflectionVisible = !reflectionVisible;
       applyReflectionVisibility();
