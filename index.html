@@ -855,12 +855,13 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   :root[data-theme="light"] .loading-card { border-color: rgba(54, 80, 61, .2); background: linear-gradient(150deg, #fff, #f1f5f1); box-shadow: 0 24px 70px rgba(35, 56, 41, .14); }
 
   /* ==========================================================================
-     Motion layer — vanilla ports of React Bits + Watermelon UI components.
-     React Bits (reactbits.dev): BlurText, ShinyText, SpotlightCard, ClickSpark,
-       StarBorder. (CountUp is driven from the script; ShinyText and StarBorder
-       are pure CSS here.)
-     Watermelon UI (ui.watermelon.sh): Fluid Tabs (sliding pill + label focus),
-       Floating Input, Copy Confirm, Switch Mode.
+  Motion layer — hand-written vanilla CSS and JS effects.
+     CSS-only: shiny text sweep, blur-in hero text, spotlight hover, glint border,
+       sliding pill tabs + label focus, floating labels, copy confirmation and
+       the sun / moon theme switch.
+     JS-driven (in the script): rolling savings counter, click sparks and the
+       dynamic parts of the tabs, floating labels, copy confirmation and the
+       hero intro.
      Everything below respects prefers-reduced-motion and the light theme.
      ========================================================================== */
   :root {
@@ -886,7 +887,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     --fx-float-active: #80600b;
   }
 
-  /* React Bits — ShinyText: a soft highlight that sweeps across the gold text. */
+  /* Shiny text: a soft highlight that sweeps across the gold text. */
   @supports ((-webkit-background-clip: text) or (background-clip: text)) {
     .shiny-text {
       background-image: linear-gradient(110deg, var(--fx-shine-base) 0%, var(--fx-shine-base) 36%, var(--fx-shine-peak) 50%, var(--fx-shine-base) 64%, var(--fx-shine-base) 100%);
@@ -908,7 +909,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     60%, 100% { background-position: 100% 0; }
   }
 
-  /* React Bits — BlurText: hero letters resolve from blur, lift and stagger in. */
+  /* Blur-in text: hero letters resolve from blur, lift and stagger in. */
   .blur-text .blur-char { display: inline-block; will-change: transform, filter, opacity; }
   .blur-text.blur-play .blur-char {
     animation: fx-blur-in .74s cubic-bezier(.2, .8, .2, 1) both;
@@ -920,7 +921,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     100% { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
   }
 
-  /* React Bits — SpotlightCard: a cursor-tracked gold sheen on raised surfaces. */
+  /* Spotlight hover: a cursor-tracked gold sheen on raised surfaces. */
   .glass-panel, .unit-card, .savings-pill, .tool-nav { position: relative; }
   .glass-panel::after,
   .unit-card::after,
@@ -939,7 +940,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   .is-spotlit::after { opacity: 1; }
   :root[data-theme="light"] .is-spotlit::after { opacity: .6; }
 
-  /* React Bits — StarBorder: a glint of light orbiting primary actions. */
+  /* Glint border: a glint of light orbiting primary actions. */
   @property --fx-star-angle {
     syntax: "<angle>";
     inherits: false;
@@ -963,7 +964,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   }
   @keyframes fx-star-spin { to { --fx-star-angle: 360deg; } }
 
-  /* Watermelon UI — Fluid Tabs: one springy gold pill slides between tool tabs. */
+  /* Sliding pill tabs: one springy gold pill slides between tool tabs. */
   .tab-rail { position: relative; isolation: isolate; }
   .tab-pill {
     position: absolute;
@@ -1004,7 +1005,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     100% { opacity: 1; filter: blur(0); }
   }
 
-  /* Watermelon UI — Floating Input: labels sit inside the field, then float up. */
+  /* Floating labels: labels sit inside the field, then float up. */
   .float-field { position: relative; min-width: 0; padding-top: 9px; }
   .float-field > .input-control { padding-top: 13px; padding-bottom: 10px; }
   .float-field > .float-label {
@@ -1045,7 +1046,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     transform: translateY(0);
   }
 
-  /* Watermelon UI — Copy Confirm: the button flips to a green "Copied!" state. */
+  /* Copy confirmation: the button flips to a green "Copied!" state. */
   .action-button.is-copied,
   .action-button.is-copied:hover {
     color: #04140c !important;
@@ -1073,7 +1074,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     100% { opacity: 1; transform: translateY(0); filter: blur(0); }
   }
 
-  /* Watermelon UI — Switch Mode: sun / moon track with a springy knob. */
+  /* Theme switch: sun / moon track with a springy knob. */
   .theme-toggle-track {
     position: relative;
     display: block;
@@ -1126,7 +1127,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   :root[data-theme="light"] .theme-icon { color: #6d7d71; }
   :root[data-theme="light"] .theme-toggle[aria-checked="false"] .theme-icon-sun { color: #171204; }
 
-  /* React Bits — ClickSpark: a short-lived fixed canvas paints click bursts. */
+  /* Click sparks: a short-lived fixed canvas paints click bursts. */
   #clickSparkCanvas {
     position: fixed;
     z-index: 25;
@@ -2111,11 +2112,9 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   }
 
   // ---------------------------------------------------------------------------
-  // Motion layer: vanilla ports of React Bits + Watermelon UI components.
-  // React Bits (reactbits.dev): BlurText, CountUp, SpotlightCard, ClickSpark
-  //   and the ShinyText / StarBorder looks (the last two are pure CSS above).
-  // Watermelon UI (ui.watermelon.sh): Fluid Tabs, Floating Input, Copy Confirm
-  //   and Switch Mode (Switch Mode is pure CSS + markup above).
+  // Motion layer: hand-written vanilla JS effects (CSS parts are above).
+  //   Rolling savings counter, blur-in hero intro, spotlight hover, click
+  //   sparks, sliding pill tabs, floating labels and copy confirmation.
   // Everything degrades to a static, fully usable page without JS or motion.
   // ---------------------------------------------------------------------------
   const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -2123,7 +2122,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   const prefersReducedMotion = () => reduceMotionQuery.matches;
   const isLightTheme = () => document.documentElement.dataset.theme === "light";
 
-  // React Bits — CountUp. #smartSavingsValue rolls from its last shown value to the new total.
+  // Rolling counter. #smartSavingsValue rolls from its last shown value to the new total.
   const savingsCounter = { value: 0, target: 0, from: 0, start: 0, duration: 900, raf: 0, started: false, first: true };
 
   function formatSavingsNumber(value) {
@@ -2185,7 +2184,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     byId("savingsPill")?.removeAttribute("aria-busy");
   }
 
-  // React Bits — BlurText. The hero wordmark resolves letter by letter after the loader fades.
+  // Blur-in intro. The hero wordmark resolves letter by letter after the loader fades.
   function playHeroIntro() {
     if (prefersReducedMotion()) return;
     const title = document.querySelector(".hero-title");
@@ -2213,7 +2212,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     }, total);
   }
 
-  // Watermelon UI — Fluid Tabs. Slide the gold pill under the selected tool tab.
+  // Sliding pill tabs. Slide the gold pill under the selected tool tab.
   let tabPillObserver = null;
 
   function moveTabPill() {
@@ -2253,7 +2252,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     if (document.fonts?.ready) document.fonts.ready.then(() => moveTabPill()).catch(() => {});
   }
 
-  // Watermelon UI — Floating Input. Inputs with a <label for> become floating-label fields.
+  // Floating labels. Inputs with a <label for> become floating-label fields.
   function enhanceFloatingInputs() {
     document.querySelectorAll("input.input-control").forEach((input) => {
       if (!input.id || input.closest(".float-field")) return;
@@ -2271,7 +2270,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     });
   }
 
-  // React Bits — SpotlightCard. One delegated pointer listener lights every panel.
+  // Spotlight hover. One delegated pointer listener lights every panel.
   let spotlitCard = null;
 
   function handleSpotlight(event) {
@@ -2301,7 +2300,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     document.addEventListener("pointercancel", clearSpotlight, { passive: true });
   }
 
-  // React Bits — ClickSpark. Short gold/emerald sparks radiate from clicked controls.
+  // Click sparks. Short white/gold (dark) or black/gold (light) sparks radiate from clicked controls.
   let sparkCanvas = null;
   let sparkCtx = null;
   let sparkFrame = 0;
@@ -2391,7 +2390,7 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     }, { passive: true });
   }
 
-  // Watermelon UI — Copy Confirm. Swap the button into a green "Copied!" state briefly.
+  // Copy confirmation. Swap the button into a green "Copied!" state briefly.
   const copyConfirmState = new WeakMap();
   const copyCheckMarkup = '<svg class="copy-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4.5 10.5 3.6 3.6 7.4-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="copy-text">Copied!</span>';
 
