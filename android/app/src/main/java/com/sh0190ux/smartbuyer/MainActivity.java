@@ -1,4 +1,4 @@
-package com.sh0190ux.smartbuyer;
+﻿package com.sh0190ux.smartbuyer;
 
 import android.graphics.Color;
 import android.os.Build;
@@ -14,7 +14,7 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
 
     // Keep this in sync with the <meta name="pocketly-build"> tag in index.html.
-    private static final String BUILD_MARKER = "1.6";
+    private static final String BUILD_MARKER = "1.7";
 
     // Runs in the page once it is no longer loading.
     // - Returns "loading" while the document is still parsing.
