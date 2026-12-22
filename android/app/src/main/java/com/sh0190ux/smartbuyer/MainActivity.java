@@ -1,4 +1,4 @@
-﻿package com.sh0190ux.smartbuyer;
+package com.sh0190ux.smartbuyer;
 
 import android.graphics.Color;
 import android.os.Build;
