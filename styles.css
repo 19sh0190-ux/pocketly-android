@@ -798,7 +798,8 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
 :root[data-theme="light"] .tool-tab:not([aria-selected="true"]),
 :root[data-theme="light"] .chat-bubble { color: #43564a; }
 :root[data-theme="light"] .bar-track,
-:root[data-theme="light"] .growth-track { background: #e0e8e2; }
+:root[data-theme="light"] .growth-track,
+:root[data-theme="light"] .segmented { background: #e0e8e2 !important; }
 :root[data-theme="light"] .learning-goals,
 :root[data-theme="light"] .text-zinc-300,
 :root[data-theme="light"] .text-zinc-400,

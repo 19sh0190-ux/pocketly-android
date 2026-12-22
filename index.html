@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050806">
+  <meta name="pocketly-build" content="1.6">
   <meta name="description" content="Compare prices, decode offers, manage spending, and make every rupee count.">
   <title>Pocketly</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=gold">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/tailwind.css">
   <style>
 :root {
   color-scheme: dark;
@@ -812,7 +813,8 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   :root[data-theme="light"] .tool-tab:not([aria-selected="true"]),
   :root[data-theme="light"] .chat-bubble { color: #43564a; }
   :root[data-theme="light"] .bar-track,
-  :root[data-theme="light"] .growth-track { background: #e0e8e2; }
+  :root[data-theme="light"] .growth-track,
+  :root[data-theme="light"] .segmented { background: #e0e8e2 !important; }
   :root[data-theme="light"] .learning-goals,
   :root[data-theme="light"] .text-zinc-300,
   :root[data-theme="light"] .text-zinc-400,
